@@ -207,6 +207,9 @@ To add a post:
 </li>
 ```
 
+4. Add the post to `docs/sitemap.xml` (one `<url>` line), so search engines find it quickly.
+5. In the new file's `<head>`, update the `canonical`, `og:title`, `og:description`, `og:url` and `og:image` lines to match the post.
+
 Blog files live one folder deeper, so their links to the rest of the site start with `../`, as in `../figures/my-figure.jpg` and `../css/style.css`.
 
 ---
@@ -229,3 +232,13 @@ The header (menu and language flag) and the footer are copied into every HTML fi
 ## Colours and fonts
 
 These are set at the top of `docs/css/style.css`. Changing `--accent` recolours all links.
+
+---
+
+## Search engines (Google)
+
+- `docs/sitemap.xml` lists every page. Add a line when you add a page or post.
+- `docs/robots.txt` allows all crawlers and points them to the sitemap.
+- Each page's `<head>` has a `canonical` link (its one official address) and `og:` lines (the title, text and picture shown when the link is shared on LinkedIn, Slack, etc.).
+- `docs/index.html` has a `application/ld+json` block that tells Google who the site is about and lists your other profiles (`sameAs`). Add new profiles there too, such as Google Scholar.
+- The site is registered in [Google Search Console](https://search.google.com/search-console), where you can see whether pages are indexed and ask Google to re-crawl them.
